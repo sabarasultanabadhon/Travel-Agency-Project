@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TravelX — Explore the World</title>
+
+  <!-- Icons & Fonts -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
+
+  <!-- Swiper (Reviews & Brands) -->
+  <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css"/>
+
+  <!-- AOS (Animations) -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css"/>
+
+  <!-- Leaflet (Map) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <a href="#" class="logo"><i class="fa-solid fa-location-dot"></i> Travel<span>X</span></a>
+
+    <nav class="nav" id="nav">
+      <a href="#hero">Home</a>
+      <a href="#packages">Packages</a>
+      <a href="#specials">Special Offers</a>
+      <a href="#map">Map</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#payment">Payment</a>
+      <a href="#weather">Weather</a>
+      <a href="#newsletter">Subscribe</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <div class="header-actions">
+      <!-- Search -->
+      <button class="icon-btn" id="openSearch" aria-label="Open Search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </button>
+      <!-- Theme -->
+      <button class="icon-btn" id="themeToggle" aria-label="Toggle Theme">
+        <i class="fa-solid fa-moon"></i>
+      </button>
+      <!-- Menu -->
+      <button class="icon-btn hamburger" id="hamburger" aria-label="Menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+
+    <!-- Search Panel -->
+    <div class="search-panel" id="searchPanel">
+      <div class="search-inner">
+        <input type="text" id="searchInput" placeholder="Search destinations..." />
+        <button class="btn" id="closeSearch"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="hero" data-aos="fade-up">
+    <div class="hero-content">
+      <h1>Find Your Next Adventure</h1>
+      <p>Discover curated trips, flexible payment, and real-time weather.</p>
+      <a href="#packages" class="btn btn-primary">Explore Packages</a>
+    </div>
+    <video class="hero-video" autoplay muted loop playsinline>
+      <source src="video_2025-08-30_15-08-01.mp4" type="video/mp4">
+    </video>
+    <div class="hero-overlay"></div>
+  </section>
+
+  <!-- Filters (Search + Filter for Packages) -->
+  <section class="filters" data-aos="fade-up">
+    <div class="filters-grid">
+      <div>
+        <label>Destination</label>
+        <input type="text" id="filterDestination" placeholder="e.g., Paris, Tokyo"/>
+      </div>
+      <div>
+        <label>Max Budget ($)</label>
+        <input type="number" id="filterBudget" placeholder="e.g., 1500" min="0"/>
+      </div>
+      <div>
+        <label>Duration</label>
+        <select id="filterDuration">
+          <option value="">Any</option>
+          <option value="short">1–3 days</option>
+          <option value="medium">4–7 days</option>
+          <option value="long">8+ days</option>
+        </select>
+      </div>
+      <div>
+        <label>&nbsp;</label>
+        <button class="btn" id="applyFilters"><i class="fa-solid fa-filter"></i> Apply Filters</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Packages -->
+  <section class="packages section" id="packages" data-aos="fade-up">
+    <h2 class="section-title">Popular Packages</h2>
+
+    <div class="cards" id="packageList">
+      <!-- Each card uses data attributes for filtering & map -->
+      <article class="card package"
+        data-destination="Paris"
+        data-price="1200"
+        data-days="5"
+        data-lat="48.8566"
+        data-lng="2.3522">
+        <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?q=80&w=1200&auto=format&fit=crop" alt="Paris"/>
+        <div class="card-body">
+          <h3><i class="fa-solid fa-map-pin"></i> Paris, France</h3>
+          <p>Romantic city breaks with Louvre & Eiffel at your doorstep.</p>
+          <div class="meta">
+            <span><i class="fa-regular fa-clock"></i> 5 days</span>
+            <span><i class="fa-solid fa-dollar-sign"></i> 1200</span>
+          </div>
+          <button class="btn btn-outline focus-on-map">View on Map</button>
+        </div>
+      </article>
+
+      <article class="card package"
+        data-destination="Bali"
+        data-price="980"
+        data-days="7"
+        data-lat="-8.4095"
+        data-lng="115.1889">
+        <img src="https://rp-cms.imgix.net/wp-content/uploads/Tegalalang-Rice-Terraces-in-Bali-Indonesia-1024x768.jpg?fit=max" alt="Bali"/>
+        <div class="card-body">
+          <h3><i class="fa-solid fa-map-pin"></i> Bali, Indonesia</h3>
+          <p>Tropical beaches, temples, and jungle escapes.</p>
+          <div class="meta">
+            <span><i class="fa-regular fa-clock"></i> 7 days</span>
+            <span><i class="fa-solid fa-dollar-sign"></i> 980</span>
+          </div>
+          <button class="btn btn-outline focus-on-map">View on Map</button>
+        </div>
+      </article>
+
+      <article class="card package"
+        data-destination="Tokyo"
+        data-price="1500"
+        data-days="6"
+        data-lat="35.6762"
+        data-lng="139.6503">
+        <img src="https://images.unsplash.com/photo-1549692520-acc6669e2f0c?q=80&w=1200&auto=format&fit=crop" alt="Tokyo"/>
+        <div class="card-body">
+          <h3><i class="fa-solid fa-map-pin"></i> Tokyo, Japan</h3>
+          <p>Neon nights, sushi tours, and cultural landmarks.</p>
+          <div class="meta">
+            <span><i class="fa-regular fa-clock"></i> 6 days</span>
+            <span><i class="fa-solid fa-dollar-sign"></i> 1500</span>
+          </div>
+          <button class="btn btn-outline focus-on-map">View on Map</button>
+        </div>
+      </article>
+
+      <article class="card package"
+        data-destination="Cairo"
+        data-price="900"
+        data-days="4"
+        data-lat="30.0444"
+        data-lng="31.2357">
+        <img src="https://www.travelandleisure.com/thmb/nDDNqO2EctQhiIfZrxeXTF47zhE=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/TAL-koh-phi-phi-PLACESTHAILAND1023-09b9d347b3cd4844b4ae19e4e06a9a6d.jpg" alt="Cairo"/>
+        <div class="card-body">
+          <h3><i class="fa-solid fa-map-pin"></i> Cairo, Egypt</h3>
+          <p>Pyramids, Nile cruises, and timeless history.</p>
+          <div class="meta">
+            <span><i class="fa-regular fa-clock"></i> 4 days</span>
+            <span><i class="fa-solid fa-dollar-sign"></i> 900</span>
+          </div>
+          <button class="btn btn-outline focus-on-map">View on Map</button>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Special Offers -->
+  <section class="specials section" id="specials" data-aos="fade-up">
+    <h2 class="section-title">Special Offers</h2>
+    <div class="deals">
+      <div class="deal">
+        <div class="badge">-25%</div>
+        <h3>Maldives Getaway</h3>
+        <p>Overwater villas + breakfast included</p>
+        <div class="deal-footer">
+          <span class="old">$2000</span>
+          <span class="new">$1499</span>
+          <button class="btn btn-primary">Book Deal</button>
+        </div>
+      </div>
+      <div class="deal">
+        <div class="badge">-15%</div>
+        <h3>Swiss Alps Adventure</h3>
+        <p>4 nights, cable car passes & tour</p>
+        <div class="deal-footer">
+          <span class="old">$1800</span>
+          <span class="new">$1529</span>
+          <button class="btn btn-primary">Book Deal</button>
+        </div>
+      </div>
+      <div class="deal">
+        <div class="badge">-30%</div>
+        <h3>Thailand Explorer</h3>
+        <p>Bangkok + Phuket combo</p>
+        <div class="deal-footer">
+          <span class="old">$1400</span>
+          <span class="new">$979</span>
+          <button class="btn btn-primary">Book Deal</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Map -->
+  <section class="map section" id="map" data-aos="fade-up">
+    <h2 class="section-title">Interactive Map</h2>
+    <div id="leafletMap" class="leaflet-map" aria-label="Destinations map"></div>
+  </section>
+
+  <!-- Reviews (Modern Card Carousel) -->
+  <section class="reviews section" id="reviews" data-aos="fade-up">
+    <h2 class="section-title">Traveler Reviews</h2>
+    <div class="swiper review-swiper">
+      <div class="swiper-wrapper">
+        <!-- Slide 1 -->
+        <div class="swiper-slide">
+          <div class="review-card">
+            <div class="review-top">
+              <img src="https://i.pravatar.cc/150?img=12" alt="Profile"/>
+              <div>
+                <h4>Badhon</h4>
+                <div class="stars" aria-label="4.5 stars">
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-regular fa-star-half-stroke"></i>
+                </div>
+              </div>
+            </div>
+            <p>Paris trip was seamless! Hotel location was perfect and team support was quick.</p>
+            <div class="review-footer">
+              <span><i class="fa-solid fa-location-dot"></i> Paris</span>
+              <span><i class="fa-regular fa-clock"></i> 5D</span>
+            </div>
+          </div>
+        </div>
+        <!-- Slide 2 -->
+        <div class="swiper-slide">
+          <div class="review-card">
+            <div class="review-top">
+              <img src="https://i.pravatar.cc/150?img=32" alt="Profile"/>
+              <div>
+                <h4>Meghla</h4>
+                <div class="stars" aria-label="5 stars">
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                </div>
+              </div>
+            </div>
+            <p>Bali package was amazing! Loved the curated experiences and easy payments.</p>
+            <div class="review-footer">
+              <span><i class="fa-solid fa-location-dot"></i> Bali</span>
+              <span><i class="fa-regular fa-clock"></i> 7D</span>
+            </div>
+          </div>
+        </div>
+        <!-- Slide 3 -->
+        <div class="swiper-slide">
+          <div class="review-card">
+            <div class="review-top">
+              <img src="https://i.pravatar.cc/150?img=5" alt="Profile"/>
+              <div>
+                <h4>Tanzila</h4>
+                <div class="stars" aria-label="4 stars">
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-regular fa-star"></i>
+                </div>
+              </div>
+            </div>
+            <p>Tokyo itinerary had a great balance of food & culture. Highly recommended!</p>
+            <div class="review-footer">
+              <span><i class="fa-solid fa-location-dot"></i> Tokyo</span>
+              <span><i class="fa-regular fa-clock"></i> 6D</span>
+            </div>
+          </div>
+        </div>
+        <!-- Slide 4 -->
+        <div class="swiper-slide">
+          <div class="review-card">
+            <div class="review-top">
+              <img src="https://i.pravatar.cc/150?img=23" alt="Profile"/>
+              <div>
+                <h4>Farhana R.</h4>
+                <div class="stars" aria-label="4.5 stars">
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-solid fa-star"></i>
+                  <i class="fa-regular fa-star-half-stroke"></i>
+                </div>
+              </div>
+            </div>
+            <p>Cairo cruise was a dream. Smooth booking and friendly guides.</p>
+            <div class="review-footer">
+              <span><i class="fa-solid fa-location-dot"></i> Cairo</span>
+              <span><i class="fa-regular fa-clock"></i> 4D</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- Arrows & Pagination -->
+      <div class="swiper-pagination"></div>
+      <div class="swiper-button-prev"></div>
+      <div class="swiper-button-next"></div>
+    </div>
+  </section>
+
+  <!-- Payment (Credit Card Form) -->
+  <section class="payment section" id="payment" data-aos="fade-up">
+    <h2 class="section-title">Secure Payment</h2>
+
+    <div class="pay-grid">
+      <!-- Card Preview -->
+      <div class="card-preview" id="cardPreview" aria-label="Credit card preview">
+        <div class="card-front">
+          <div class="chip"></div>
+          <div class="brand" id="cardBrand">VISA</div>
+          <div class="number" id="previewNumber">#### #### #### ####</div>
+          <div class="holder-label">Card Holder</div>
+          <div class="holder" id="previewName">YOUR NAME</div>
+          <div class="expiry" id="previewExpiry">MM/YY</div>
+        </div>
+        <div class="card-back">
+          <div class="magstripe"></div>
+          <div class="cvv-box" id="previewCvv">CVV</div>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <form class="card-form" id="cardForm" novalidate>
+        <div class="form-row">
+          <label>Card Number</label>
+          <input type="text" id="cardNumber" inputmode="numeric" placeholder="#### #### #### ####" maxlength="19" required>
+        </div>
+        <div class="form-row">
+          <label>Card Holder</label>
+          <input type="text" id="cardName" placeholder="Full Name" required>
+        </div>
+        <div class="form-2col">
+          <div class="form-row">
+            <label>Expiry</label>
+            <input type="text" id="cardExpiry" inputmode="numeric" placeholder="MM/YY" maxlength="5" required>
+          </div>
+          <div class="form-row">
+            <label>CVV</label>
+            <input type="password" id="cardCvv" inputmode="numeric" placeholder="***" maxlength="4" required>
+          </div>
+        </div>
+        <button class="btn btn-primary" type="submit">Pay Now</button>
+        <p class="secure-note"><i class="fa-solid fa-lock"></i> 256-bit SSL encrypted</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Weather -->
+  <section class="weather section" id="weather" data-aos="fade-up">
+    <h2 class="section-title">Weather (Next Few Days)</h2>
+    <form class="weather-form" id="weatherForm">
+      <input type="text" id="weatherCity" placeholder="Enter city (e.g., Dhaka, Paris)" required/>
+      <button class="btn" type="submit"><i class="fa-solid fa-cloud-sun"></i> Get Forecast</button>
+    </form>
+    <div id="weatherResult" class="weather-result" aria-live="polite"></div>
+    <p class="weather-hint">Powered by <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a> (no API key needed).</p>
+  </section>
+
+  <!-- Newsletter -->
+  <section class="newsletter section" id="newsletter" data-aos="fade-up">
+    <h2 class="section-title">Stay in the Loop</h2>
+    <p>Get exclusive deals & travel tips straight to your inbox.</p>
+    <form class="newsletter-form" id="newsletterForm">
+      <input type="email" id="newsletterEmail" placeholder="Your email address" required/>
+      <button class="btn btn-primary" type="submit"><i class="fa-regular fa-paper-plane"></i> Subscribe</button>
+    </form>
+    <small class="muted">We respect your privacy. Unsubscribe anytime.</small>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact section" id="contact" data-aos="fade-up">
+    <h2 class="section-title">Contact Us</h2>
+    <div class="contact-grid">
+      <form class="contact-form" id="contactForm">
+        <div class="form-2col">
+          <input type="text" placeholder="Your Name" required>
+          <input type="email" placeholder="Email Address" required>
+        </div>
+        <input type="text" placeholder="Subject" required>
+        <textarea rows="5" placeholder="Your Message" required></textarea>
+        <button class="btn btn-primary" type="submit">Send Message</button>
+      </form>
+      <div class="contact-side">
+        <h4>Office</h4>
+        <p>Savar, Dhaka — Bangladesh</p>
+        <p><i class="fa-solid fa-phone"></i> +880 1957486727</p>
+        <p><i class="fa-regular fa-envelope"></i> sabarabadhon@gmail.com</p>
+        <div class="brand-logos swiper brand-swiper">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide"><img src="https://dummyimage.com/200x80/ddd/000.png&text=Qatar+Airways" alt=""></div>
+            <div class="swiper-slide"><img src="https://dummyimage.com/200x80/ddd/000.png&text=Emirates" alt=""></div>
+            <div class="swiper-slide"><img src="https://dummyimage.com/200x80/ddd/000.png&text=AirAsia" alt=""></div>
+            <div class="swiper-slide"><img src="https://dummyimage.com/200x80/ddd/000.png&text=Hilton" alt=""></div>
+            <div class="swiper-slide"><img src="https://dummyimage.com/200x80/ddd/000.png&text=Marriott" alt=""></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <p>© <span id="year"></span> TravelX — All rights reserved.</p>
+  </footer>
+
+  <!-- Chatbot -->
+  <button class="chat-fab" id="chatFab" aria-label="Open chat">
+    <i class="fa-solid fa-message"></i>
+  </button>
+  <div class="chatbox" id="chatbox" aria-live="polite">
+    <div class="chat-header">
+      <strong>TravelX Assistant</strong>
+      <button class="icon-btn" id="closeChat"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="chat-body" id="chatBody">
+      <div class="msg bot">Hi! Ask me about packages, payment, or weather ☀️</div>
+    </div>
+    <form class="chat-input" id="chatForm">
+      <input type="text" id="chatField" placeholder="Type your message..." autocomplete="off"/>
+      <button class="btn" type="submit">Send</button>
+    </form>
+  </div>
+
+  <!-- Libraries -->
+  <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+  <script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+  <!-- Main JS -->
+  <script src="index.js"></script>
+</body>
+</html>
